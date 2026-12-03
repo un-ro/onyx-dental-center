@@ -97,12 +97,12 @@ export default function Navbar({ settings }: { settings: Setting }) {
                         ))}
                     </nav>
                     {/* <div className="flex items-center gap-4"> */}
-                    <Link href={settings?.link_whatsapp || ''} target="_blank">
-                        <Button className="hidden md:flex text-md font-helvetica text-heading-2 font-semibold cursor-pointer drop-shadow bg-custom-brown rounded-none py-5 mx-4 hover:bg-custom-brown/50">
+                    <Button asChild className="hidden md:flex text-md font-helvetica text-heading-2 font-semibold cursor-pointer drop-shadow bg-custom-brown rounded-none py-5 mx-4 hover:bg-custom-brown/50">
+                        <Link href={settings?.link_whatsapp || ''} target="_blank">
                             {/* <Icons name="whatsapp" className="h-6 w-6 text-heading-2" /> */}
                             Book Your Session
-                        </Button>
-                    </Link>
+                        </Link>
+                    </Button>
                     {/* </div> */}
                     {/* </div> */}
 

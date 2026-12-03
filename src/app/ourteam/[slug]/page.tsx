@@ -6,8 +6,12 @@ import { getSettings } from "@/lib/api";
 import { doctors } from "@/lib/data/doctor";
 import { metaData } from "@/lib/utils/metadata";
 import { Metadata } from "next";
+import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
+
+// Only the slugs in the static data exist; anything else is a real 404.
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return doctors.map((doctor) => ({
@@ -19,19 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const { slug } = await params;
     const doctor = doctors.find((doc) => doc.slug === slug);
 
-    if (!doctor) {
-        return metaData({
-            title: 'Our Team - Onyx Dental Center',
-            description: 'Professional Aesthetic dentists near you. Nearby dentists in Jakarta, Tangerang, Bekasi, BSD, Alam Sutera, Serpong, Bintaro, and Puri Indah.',
-            images: [{ url: '/assets/images/doctor/doctor-banner.webp' }],
-            path: '/ourteam',
-            languageAlternates: {
-                'en-ID': 'https://onyxdentalcenter.id/ourteam',
-                'id-ID': 'https://onyxdentalcenter.id/dokter-gigi',
-                'x-default': 'https://onyxdentalcenter.id/ourteam',
-            },
-        });
-    }
+    if (!doctor) notFound();
 
     const index = doctors.findIndex((d) => d.slug === slug);
   
@@ -53,6 +45,7 @@ export default async function DetailDoctor({ params }: { params: Promise<{ slug:
     const settings = await getSettings();
 
     const doctor = doctors.find((d) => d.slug === slug);
+    if (!doctor) notFound();
     const index = doctors.findIndex((d) => d.slug === slug);
     return (<PageWrapper className="w-full min-h-screen flex justify-center bg-custom-primary">
         <script
@@ -125,7 +118,7 @@ export default async function DetailDoctor({ params }: { params: Promise<{ slug:
                     <div>
                         <p className="mb-4">{doctor?.description}</p>
 
-                        <Button className="w-full md:w-auto flex text-black font-helvetica font-semibold cursor-pointer bg-custom-brown rounded-none py-5 mb-4 md:mb-0 md:mr-4 hover:bg-custom-brown/70">
+                        <Button asChild className="w-full md:w-auto flex text-black font-helvetica font-semibold cursor-pointer bg-custom-brown rounded-none py-5 mb-4 md:mb-0 md:mr-4 hover:bg-custom-brown/70">
                             <Link href={settings?.data?.link_whatsapp || ''} target="_blank">
                                 Make appointment now
                             </Link>

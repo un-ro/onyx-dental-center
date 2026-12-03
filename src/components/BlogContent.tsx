@@ -31,7 +31,7 @@ export default function BlogContent({ content }: BlogContentProps) {
     return (
         <article 
             ref={contentRef}
-            className='mt-6 font-helvetica! md:max-w-3xl! xl:max-w-4xl! text-custom-text-color! prose lg:prose-lg' 
+            className='mt-6 min-w-0 font-helvetica! md:max-w-3xl! xl:max-w-4xl! text-custom-text-color! prose lg:prose-lg [&_a]:[overflow-wrap:anywhere] [&_li]:[overflow-wrap:anywhere] [&_p]:[overflow-wrap:anywhere]' 
             dangerouslySetInnerHTML={{ __html: content }} 
         />
     );

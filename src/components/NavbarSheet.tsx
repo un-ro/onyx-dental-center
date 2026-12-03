@@ -34,13 +34,14 @@ export default function NavbarSheet({ menuItems = [], settings }: NavbarSheetPro
                 <div></div>
 
                 <SheetTrigger asChild>
-                    <div
-                        className="peer group relative rounded-full md:hidden w-10 h-10"
+                    <button
+                        type="button"
+                        aria-label={value ? "Tutup menu" : "Buka menu"}
+                        className="peer group relative rounded-full md:hidden w-11 h-11 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
                     >
-                        <Menu className="absolute inset-0 m-auto w-7 h-7 text-black transition-all duration-300 group-data-[state=open]:opacity-0 group-data-[state=open]:rotate-90" />
-                        <X className="absolute inset-0 m-auto w-7 h-7 text-black opacity-0 rotate-90 transition-all duration-300 group-data-[state=open]:opacity-100 group-data-[state=open]:rotate-0" />
-                        <span className="sr-only">Toggle navigation menu</span>
-                    </div>
+                        <Menu aria-hidden="true" className="absolute inset-0 m-auto w-7 h-7 text-black transition-all duration-300 group-data-[state=open]:opacity-0 group-data-[state=open]:rotate-90 motion-reduce:transition-none" />
+                        <X aria-hidden="true" className="absolute inset-0 m-auto w-7 h-7 text-black opacity-0 rotate-90 transition-all duration-300 group-data-[state=open]:opacity-100 group-data-[state=open]:rotate-0 motion-reduce:transition-none" />
+                    </button>
                 </SheetTrigger>
                 {/* <Button className="peer-data-[state=open]:hidden font-outfit font-semibold rounded-full bg-gold-primary text-heading-2 cursor-pointer py-2 px-3">
                     Reservasi
@@ -82,7 +83,7 @@ export default function NavbarSheet({ menuItems = [], settings }: NavbarSheetPro
                     ))}
                 </div>
 
-                <Button className="flex text-md font-helvetica text-heading-2 font-semibold cursor-pointer drop-shadow bg-custom-brown rounded-none py-6 mx-4 hover:bg-custom-brown/50">
+                <Button asChild className="flex text-md font-helvetica text-heading-2 font-semibold cursor-pointer drop-shadow bg-custom-brown rounded-none py-6 mx-4 hover:bg-custom-brown/50">
                     <Link href={settings?.link_whatsapp || ''} target="_blank">
                         {/* <Icons name="whatsapp" className="h-6 w-6 text-heading-2" /> */}
                         Book Your Session
@@ -92,8 +93,8 @@ export default function NavbarSheet({ menuItems = [], settings }: NavbarSheetPro
                     <Icons name="whatsapp" className="h-6 w-6 text-heading-2" />
                     Reservasi
                 </Button> */}
-                <SheetTitle></SheetTitle>
-                <SheetDescription></SheetDescription>
+                <SheetTitle className="sr-only">Menu navigasi</SheetTitle>
+                <SheetDescription className="sr-only">Daftar halaman Onyx Dental Center</SheetDescription>
                 <SheetFooter className="mt-0">
                 </SheetFooter>
             </SheetContent>

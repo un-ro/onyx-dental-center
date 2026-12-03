@@ -4,7 +4,11 @@ import Icons from "@/components/Icon";
 import { treatments } from "@/lib/data/treatment";
 import { metaData } from "@/lib/utils/metadata";
 import { Metadata } from "next";
+import { notFound } from "next/navigation";
 import Image from "next/image";
+
+// Only the slugs in the static data exist; anything else is a real 404.
+export const dynamicParams = false;
 
 export function generateStaticParams() {
     return treatments.map((treatment) => ({
@@ -16,14 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const { slug } = await params;
     const treatment = treatments.find((treatment) => treatment.slug === slug);
 
-    if (!treatment) {
-        return metaData({
-            title: 'Treatments - Onyx Dental Center',
-            description: 'Specialized in aesthetic dentistry, we service smile makeovers, veneers, orthodontics, dental crowns, bleaching, dental spa, etc.',
-            images: [{ url: '/assets/images/treatment/treatment-banner.webp' }],
-            path: '/treatment',
-        });
-    }
+    if (!treatment) notFound();
 
     const index = treatments.findIndex((treatment) => treatment.slug === slug);
 
@@ -39,6 +36,7 @@ export default async function DetailDoctor({ params }: { params: Promise<{ slug:
     const { slug } = await params;
 
     const treatment = treatments.find((d) => d.slug === slug);
+    if (!treatment) notFound();
     const index = treatments.findIndex((d) => d.slug === slug);
     return (<PageWrapper className="min-h-screen bg-custom-primary">
         <section className="relative w-full overflow-hidden flex flex-col-reverse md:flex-row mb-10 md:mb-20">

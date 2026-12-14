@@ -6,7 +6,7 @@ import { useBoolean } from '@/hooks'
 import Link from 'next/link';
 import { Button } from './ui/button';
 // import Icons from './Icon';
-import Image from "next/image";
+import Image from "@/components/SafeImage";
 
 type NavbarSheetProps = {
     menuItems: {

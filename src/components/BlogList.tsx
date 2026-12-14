@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Image from 'next/image';
+import Image from '@/components/SafeImage';
 import { format } from 'date-fns';
 import { id as idLocale, enUS } from 'date-fns/locale';
 import type { Metadata } from 'next';

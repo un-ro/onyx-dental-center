@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/SafeImage';
 import React from 'react'
 import { Button } from './ui/button';
 import Icons from './Icon';

@@ -2,7 +2,7 @@ import { PageWrapper } from "@/components";
 import { getLocationPage, locationPages } from "@/lib/data/location";
 import { getWhatsappUrl } from "@/lib/utils";
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/SafeImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import HtmlLang from "@/components/HtmlLang";

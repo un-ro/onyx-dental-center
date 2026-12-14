@@ -7,7 +7,7 @@ import { doctors } from "@/lib/data/doctor";
 import { metaData } from "@/lib/utils/metadata";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Image from "next/image";
+import Image from "@/components/SafeImage";
 import Link from "next/link";
 import HtmlLang from "@/components/HtmlLang";
 

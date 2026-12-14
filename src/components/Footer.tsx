@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Icons from './Icon'
-import Image from 'next/image'
+import Image from '@/components/SafeImage'
 import { ONYX_WHATSAPP_DISPLAY, ONYX_WHATSAPP_NUMBER } from '@/lib/utils'
 
 export default async function Footer({ settings }: { settings: Setting }) {

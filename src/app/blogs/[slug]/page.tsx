@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 // import { findBlogBySlug, findAllPublishedBlogSlugs } from '@/lib/models';
 import { metaData } from '@/lib/utils/metadata';
 import { Metadata } from 'next';
-import Image from 'next/image';
+import Image from '@/components/SafeImage';
 import { shimmer } from '@/lib/utils';
 // import { cache } from "react";
 import BlogPostingJsonLd from '@/lib/components/JsonLd';

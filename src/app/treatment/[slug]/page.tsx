@@ -5,7 +5,7 @@ import { treatments } from "@/lib/data/treatment";
 import { metaData } from "@/lib/utils/metadata";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Image from "next/image";
+import Image from "@/components/SafeImage";
 
 // Only the slugs in the static data exist; anything else is a real 404.
 export const dynamicParams = false;

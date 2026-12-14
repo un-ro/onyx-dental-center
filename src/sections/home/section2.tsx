@@ -1,6 +1,6 @@
 import Icons from "@/components/Icon";
 import { Button } from "@/components/ui/button";
-import Image from "next/image";
+import Image from "@/components/SafeImage";
 import Link from "next/link";
 
 export default async function Section2() {

@@ -7,7 +7,7 @@ import { doctors } from "@/lib/data/doctor";
 import { metaData } from "@/lib/utils/metadata";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Image from "next/image";
+import Image from "@/components/SafeImage";
 import Link from "next/link";
 
 // Only the slugs in the static data exist; anything else is a real 404.

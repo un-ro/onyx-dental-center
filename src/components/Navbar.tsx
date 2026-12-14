@@ -1,7 +1,7 @@
 'use client';
 
 import { Button } from "@/components/ui/button"
-import Image from "next/image"
+import Image from "@/components/SafeImage"
 import Link from "next/link"
 // import Icons from "./Icon"
 import NavbarSheet from "./NavbarSheet"

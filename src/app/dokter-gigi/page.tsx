@@ -1,7 +1,7 @@
 import { PageWrapper } from "@/components";
 import Cta from "@/components/Cta";
 import { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/SafeImage";
 import React from "react";
 import { metaData } from "@/lib/utils/metadata";
 import { doctors } from "@/lib/data/doctor";

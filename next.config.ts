@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { legacyRedirects } from "./src/lib/data/legacy-redirects";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -16,6 +17,11 @@ const nextConfig: NextConfig = {
         destination: "/location/klinik-gigi-terdekat-karawaci",
         permanent: true,
       },
+      ...Object.entries(legacyRedirects).map(([source, destination]) => ({
+        source,
+        destination,
+        permanent: true,
+      })),
     ];
   },
   async rewrites() {
@@ -57,7 +63,11 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
-    formats: ["image/avif", "image/webp"],
+    formats: ["image/webp"],
+    deviceSizes: [640, 1080, 1920],
+    imageSizes: [64, 256],
+    qualities: [75],
+    minimumCacheTTL: 2678400, // 31 days
     remotePatterns: [
       {
         protocol: "http",

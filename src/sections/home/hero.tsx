@@ -6,40 +6,58 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { useBoolean } from '@/hooks';
 import Link from 'next/link';
-import React from 'react';
+import React, { useSyncExternalStore } from 'react';
+
+const DESKTOP_QUERY = '(min-width: 768px)';
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+
+function subscribeHeroVideo(onChange: () => void) {
+    const queries = [DESKTOP_QUERY, REDUCED_MOTION_QUERY].map((q) => window.matchMedia(q));
+    queries.forEach((mq) => mq.addEventListener('change', onChange));
+    return () => queries.forEach((mq) => mq.removeEventListener('change', onChange));
+}
+
+function getHeroVideo() {
+    if (window.matchMedia(REDUCED_MOTION_QUERY).matches) return null;
+    return window.matchMedia(DESKTOP_QUERY).matches
+        ? '/assets/videos/hero-video-desktop.mp4'
+        : '/assets/videos/hero-video-mobile.mp4';
+}
 
 export default function HeroVideoResponsive({ settings }: { settings: Setting }) {
 
     const { value, setValue, setTrue } = useBoolean()
+    // null on the server and during hydration: no video is in the HTML
+    const heroVideo = useSyncExternalStore(subscribeHeroVideo, getHeroVideo, () => null);
 
     return (
         <>
             <section className="relative w-full h-screen overflow-hidden">
-                {/* Desktop video */}
-                <video
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    poster=""
-                    className="hidden md:block absolute top-0 left-0 w-full h-full object-cover"
-                >
-                    <source src="/assets/videos/hero-video-desktop.mp4" type="video/mp4" />
-                    Your browser does not support the video tag.
-                </video>
+                {/* Poster: the browser picks one image per viewport */}
+                <picture>
+                    <source media="(min-width: 768px)" srcSet="/assets/images/hero-poster-desktop.webp" />
+                    <img
+                        src="/assets/images/hero-poster-mobile.webp"
+                        alt=""
+                        fetchPriority="high"
+                        className="absolute top-0 left-0 w-full h-full object-cover"
+                    />
+                </picture>
 
-                {/* Mobile video */}
-                <video
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    poster=""
-                    className="block md:hidden absolute top-0 left-0 w-full h-full object-cover"
-                >
-                    <source src="/assets/videos/hero-video-mobile.mp4" type="video/mp4" />
-                    Your browser does not support the video tag.
-                </video>
+                {/* One video, chosen on the client, so only one file is downloaded */}
+                {heroVideo && (
+                    <video
+                        key={heroVideo}
+                        src={heroVideo}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        preload="auto"
+                        aria-hidden="true"
+                        className="absolute top-0 left-0 w-full h-full object-cover"
+                    />
+                )}
 
                 <div className="absolute inset-0 bg-black/30"></div> {/* overlay */}
                 <div className="absolute w-full h-[50vh] bottom-0 bg-gradient-to-t from-custom-overlay/70 to-custom-overlay/0"></div> {/* overlay */}
@@ -74,7 +92,7 @@ export default function HeroVideoResponsive({ settings }: { settings: Setting })
                             </div>
 
                             <div className='w-full flex flex-col md:flex-row'>
-                                <Button className="flex text-black font-helvetica font-semibold cursor-pointer bg-custom-brown rounded-none py-5 mb-4 md:mb-0 md:mr-4 hover:bg-custom-brown/70">
+                                <Button asChild className="flex text-black font-helvetica font-semibold cursor-pointer bg-custom-brown rounded-none py-5 mb-4 md:mb-0 md:mr-4 hover:bg-custom-brown/70">
                                     <Link href={settings?.link_whatsapp || ''} target="_blank">
                                         {/* <Icons name="whatsapp" className="h-6 w-6 text-heading-2" /> */}
                                         Book Your Session Now

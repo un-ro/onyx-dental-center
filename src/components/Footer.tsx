@@ -1,7 +1,7 @@
-import { Label } from './ui/label'
 import Link from 'next/link'
 import Icons from './Icon'
-import Image from 'next/image'
+import Image from '@/components/SafeImage'
+import { ONYX_WHATSAPP_DISPLAY, ONYX_WHATSAPP_NUMBER } from '@/lib/utils'
 
 export default async function Footer({ settings }: { settings: Setting }) {
 
@@ -68,8 +68,8 @@ export default async function Footer({ settings }: { settings: Setting }) {
                         <address className='grid gap-4 text-white' style={{ fontStyle: "normal" }}>
                             <strong className='font-bold'>Onyx Dental Center</strong>
                             <p>{settings.contactInfo?.address ?? `Ruko Asia Millenium, Jl. Taman Permata No.65 Blok C-1, Binong, Kec. Curug, Kabupaten Tangerang, Banten 15811`}</p>
-                            <Link href={`tel:${(settings.contactInfo?.phone ?? '+628126632240').replace(/\D/g, '').replace(/^0/, '+62')}`} className='font-bold'>
-                                {settings.contactInfo?.phone ?? '+62 812-8663-2240'}
+                            <Link href={`tel:${(settings.contactInfo?.phone ?? `+${ONYX_WHATSAPP_NUMBER}`).replace(/\D/g, '').replace(/^0/, '+62')}`} className='font-bold'>
+                                {settings.contactInfo?.phone ?? ONYX_WHATSAPP_DISPLAY}
                             </Link>
 
                             <p>Near / Area Served: Lippo Karawaci • Karawaci • Kelapa Dua • Gading Serpong • Tangerang</p>

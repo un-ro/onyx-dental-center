@@ -15,12 +15,12 @@ export default async function Section4() {
             <div className="w-full pb-7 bg-custom-black md:bg-custom-primary">
                 <CustomCarousel />
                 <div className="mt-6 px-7 md:px-0 md:mt-12 w-full flex justify-center">
-                    <Link href="/experience">
-                        <Button className="w-full md:w-fit flex gap-2 !px-12 md:!px-36 py-6 cursor-pointer bg-transparent rounded-none border border-white md:border-black items-center justify-center hover:bg-transparent">
+                    <Button asChild className="w-full md:w-fit flex gap-2 !px-12 md:!px-36 py-6 cursor-pointer bg-transparent rounded-none border border-white md:border-black items-center justify-center hover:bg-transparent">
+                        <Link href="/experience">
                             <span className="text-white md:text-black font-semibold">See all facilities</span>
                             <Icons name="arrow-long-right" className="w-6 h-6 text-white md:text-black" />
-                        </Button>
-                    </Link>
+                        </Link>
+                    </Button>
                 </div>
             </div>
         </section>

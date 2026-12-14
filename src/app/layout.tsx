@@ -6,13 +6,14 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export const metadata: Metadata = {
-  title: 'Onyx Dental Center | Klinik Gigi Jakarta — Veneer & Invisalign',
-  description: 'Onyx Dental Center, klinik gigi spesialis veneer, Invisalign, dan smile makeover di Jakarta. Konsultasi dengan dokter gigi berpengalaman.',
+  title: 'Onyx Dental Center | Klinik Gigi Karawaci, Tangerang — Veneer & Invisalign',
+  description: 'Onyx Dental Center, klinik gigi estetik di Karawaci, Tangerang: veneer, Invisalign, smile makeover, dan implan gigi. Konsultasi dengan dokter gigi berpengalaman.',
   metadataBase: new URL('https://onyxdentalcenter.id'),
 };
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import { CustomFonts } from "./fonts/custom-fonts";
 import { getSettings } from "@/lib/api";
 import Script from "next/script";
@@ -187,6 +188,7 @@ fbq('track', 'PageView');
           <PixelProviders />
         </Suspense>
         <Footer settings={settings.data} />
+        <FloatingWhatsApp settings={settings.data} />
         <Analytics />
         <SpeedInsights />
       </body>

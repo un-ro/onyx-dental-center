@@ -3,7 +3,8 @@ import { notFound } from 'next/navigation';
 // import { findBlogBySlug, findAllPublishedBlogSlugs } from '@/lib/models';
 import { metaData } from '@/lib/utils/metadata';
 import { Metadata } from 'next';
-import Image from 'next/image';
+import Image from '@/components/SafeImage';
+import { shimmer } from '@/lib/utils';
 // import { cache } from "react";
 import BlogPostingJsonLd from '@/lib/components/JsonLd';
 import { format } from 'date-fns';
@@ -16,6 +17,8 @@ import Cta from '@/components/Cta';
 import HtmlLang from '@/components/HtmlLang';
 import TableOfContents from '@/components/TableOfContents';
 import BlogContent from '@/components/BlogContent';
+import { fixLegacyLinks } from '@/lib/data/legacy-redirects';
+import { getBlogLanguageAlternates } from '@/lib/data/blog-translations';
 
 export const revalidate = 60; // ISR regeneration time (60 seconds)
 export const dynamicParams = true; // Allow dynamic params
@@ -34,6 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         description: blog.data.excerpt,
         images: blog.data.thumbnailUrl ? [{ url: blog.data.thumbnailUrl }] : [],
         path: `/blogs/${blog.data.slug}`,
+        languageAlternates: getBlogLanguageAlternates(blog.data.slug),
     });
 }
 
@@ -54,6 +58,7 @@ export default async function BlogPage({ params }: { params: Promise<{ slug: str
     // console.log('BLOG: ', blog);
     const language = blog.data.language ?? 'id-id';
     const author = blog.data.author.name ?? 'Onyx Editorial Team';
+    const content = fixLegacyLinks(blog.data.content);
 
     return (
         <>
@@ -66,7 +71,7 @@ export default async function BlogPage({ params }: { params: Promise<{ slug: str
                             <Link href={`/blogs`} className='text-body-2 flex items-center gap-2 underline'> <Icons name='arrow-back' className='w-6 h-6 text-black' /> Kembali ke Blog</Link>
                         </div> */}
 
-                        <h1 className='mb-1 leading-[150%] text-5xl font-eb-garamond text-custom-text-color font-semibold'>{blog.data.title}</h1>
+                        <h1 className='mb-1 leading-[130%] md:leading-[150%] text-4xl md:text-5xl [overflow-wrap:break-word] font-eb-garamond text-custom-text-color font-semibold'>{blog.data.title}</h1>
                         <span className='text-custom-text-color'>{format(blog.data.published_at ?? '', 'dd MMMM yyyy', { locale: id })}</span>
                         <span > | {language == 'id-id' ? 'Ditulis oleh ' : 'Written by '}{author}</span>
 
@@ -77,11 +82,12 @@ export default async function BlogPage({ params }: { params: Promise<{ slug: str
                             height={600}
                             className='mt-8 rounded-lg w-full h-auto max-h-[70vh] object-contain'
                             priority
+                            placeholder={shimmer(800, 600)}
                         />
 
-                        <TableOfContents htmlContent={blog.data.content} language={language} />
+                        <TableOfContents htmlContent={content} language={language} />
 
-                        <BlogContent content={blog.data.content} />
+                        <BlogContent content={content} />
                     </div>
                 </section>
                 {Boolean(blog.data?.cta) && <Cta

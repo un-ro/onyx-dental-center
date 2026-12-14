@@ -2,7 +2,7 @@ import { PageWrapper } from "@/components";
 import { locationPages } from "@/lib/data/location";
 import { metaData } from "@/lib/utils/metadata";
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/SafeImage";
 import Link from "next/link";
 
 export async function generateMetadata(): Promise<Metadata> {

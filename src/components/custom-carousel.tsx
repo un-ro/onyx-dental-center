@@ -1,11 +1,11 @@
 // components/TestimonialCarousel.tsx
 'use client'
 
-import { useEffect, useCallback, useState, useRef } from 'react'
+import { useEffect, useCallback, useState } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
 import Autoplay from 'embla-carousel-autoplay'
 // import { cn } from '@/lib/utils'
-import Image from 'next/image'
+import Image from '@/components/SafeImage'
 import Icons from './Icon'
 
 const testimonials = [
@@ -52,13 +52,13 @@ const testimonials = [
 ]
 
 export default function CustomCarousel() {
-    const autoplay = useRef(
+    const [autoplay] = useState(() =>
         Autoplay({ delay: 4000, stopOnInteraction: true, stopOnMouseEnter: true })
     )
 
     const [emblaRef, emblaApi] = useEmblaCarousel(
         { loop: true },
-        [autoplay.current]
+        [autoplay]
     )
 
     const [selectedIndex, setSelectedIndex] = useState(0)
@@ -74,7 +74,11 @@ export default function CustomCarousel() {
     useEffect(() => {
         if (!emblaApi) return
         emblaApi.on('select', onSelect)
-        onSelect()
+        emblaApi.on('reInit', onSelect)
+        return () => {
+            emblaApi.off('select', onSelect)
+            emblaApi.off('reInit', onSelect)
+        }
     }, [emblaApi, onSelect])
 
     console.log({ emblaApi });

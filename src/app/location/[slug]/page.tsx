@@ -1,5 +1,6 @@
 import { PageWrapper } from "@/components";
 import { getLocationPage, locationPages } from "@/lib/data/location";
+import { getWhatsappUrl } from "@/lib/utils";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,7 +8,6 @@ import { notFound } from "next/navigation";
 import HtmlLang from "@/components/HtmlLang";
 
 const baseUrl = "https://onyxdentalcenter.id";
-const whatsappUrl = "https://wa.me/6281286632240";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -52,6 +52,11 @@ export default async function LocationDetail({ params }: PageProps) {
   const page = getLocationPage(slug);
 
   if (!page) notFound();
+
+  const whatsappUrl = getWhatsappUrl({
+    locale: page.locale === "id" ? "id" : "en",
+    useLocaleMessage: true,
+  });
 
   return (
     <PageWrapper className="min-h-screen bg-custom-primary text-custom-text-color">
@@ -113,6 +118,8 @@ export default async function LocationDetail({ params }: PageProps) {
           <div className="flex flex-col gap-3 sm:flex-row">
             <Link
               href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex w-fit items-center justify-center bg-white px-5 py-3 text-sm font-semibold text-custom-text-color"
             >
               {page.ctaLabel}

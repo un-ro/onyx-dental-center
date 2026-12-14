@@ -1,4 +1,4 @@
-import { whatsappLink } from "../utils";
+import { getWhatsappUrl } from "../utils";
 import { fetcher } from "../utils/fetcher";
 
 type BaseResponseDetail<T> = {
@@ -95,11 +95,10 @@ export async function getSettings(): Promise<BaseResponseDetail<Setting>> {
       ...res,
       data: {
         ...res.data,
-        link_whatsapp: whatsappLink(
-          res.data?.socials?.whatsapp || "6281286632240",
-          // res.data?.socials?.whatsappMessage || "Hi, ONYX...",
-          "Hi, ONYX...",
-        ),
+        link_whatsapp: getWhatsappUrl({
+          settings: res.data,
+          locale: "en",
+        }),
       },
     };
   } catch (error) {
@@ -108,7 +107,9 @@ export async function getSettings(): Promise<BaseResponseDetail<Setting>> {
     return {
       success: true,
       message: "Fallback settings",
-      data: {} as Setting,
+      data: {
+        link_whatsapp: getWhatsappUrl({ locale: "en" }),
+      } as Setting,
     };
   }
 }

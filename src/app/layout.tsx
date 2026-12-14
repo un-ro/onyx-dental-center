@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import { CustomFonts } from "./fonts/custom-fonts";
 import { getSettings } from "@/lib/api";
 import Script from "next/script";
@@ -187,6 +188,7 @@ fbq('track', 'PageView');
           <PixelProviders />
         </Suspense>
         <Footer settings={settings.data} />
+        <FloatingWhatsApp settings={settings.data} />
         <Analytics />
         <SpeedInsights />
       </body>

@@ -287,24 +287,25 @@ export type IconProps = {
     name: 'whatsapp' | 'phone' | 'instagram' | 'chevron' | 'star' | 'arrow-forward' | 'arrow-back' | 'verified' | 'play' | 'arrow-long-right' | 'arrow-circle-left' | 'arrow-circle-right' | 'place' | 'star-badge' | 'clock4'
     size?: number
     className?: string
+    'aria-hidden'?: React.AriaAttributes['aria-hidden']
 }
 
-export const Icons = ({ name, size = 24, className }: IconProps) => {
-    if (name === 'whatsapp') return <WhatsappIcon width={size} height={size} className={className} />
-    if (name === 'phone') return <PhoneIcon width={size} height={size} className={className} />
-    if (name === 'instagram') return <InstagramIcon width={size} height={size} className={className} />
-    if (name === 'chevron') return <ChevronIcon width={size} height={size} className={className} />
-    if (name === 'star') return <StarIcon width={size} height={size} className={className} />
-    if (name === 'arrow-forward') return <ArrowForwardIcon width={size} height={size} className={className} />
-    if (name === 'arrow-back') return <ArrowBackIcon width={size} height={size} className={className} />
-    if (name === 'verified') return <VerifiedIcon width={size} height={size} className={className} />
-    if (name === 'play') return <PlayIcon width={size} height={size} className={className} />
-    if (name === 'arrow-long-right') return <ArrowLongRightIcon width={size} height={size} className={className} />
-    if (name === 'arrow-circle-left') return <ArrowCircleLeftIcon width={size} height={size} className={className} />
-    if (name === 'arrow-circle-right') return <ArrowCircleRightIcon width={size} height={size} className={className} />
-    if (name === 'place') return <PlaceIcon width={size} height={size} className={className} />
-    if (name === 'star-badge') return <StarBadgeIcon width={size} height={size} className={className} />
-    if (name === 'clock4') return <Clock4Icon width={size} height={size} className={className} />
+export const Icons = ({ name, size = 24, className, 'aria-hidden': ariaHidden }: IconProps) => {
+    if (name === 'whatsapp') return <WhatsappIcon width={size} height={size} className={className} aria-hidden={ariaHidden} />
+    if (name === 'phone') return <PhoneIcon width={size} height={size} className={className} aria-hidden={ariaHidden} />
+    if (name === 'instagram') return <InstagramIcon width={size} height={size} className={className} aria-hidden={ariaHidden} />
+    if (name === 'chevron') return <ChevronIcon width={size} height={size} className={className} aria-hidden={ariaHidden} />
+    if (name === 'star') return <StarIcon width={size} height={size} className={className} aria-hidden={ariaHidden} />
+    if (name === 'arrow-forward') return <ArrowForwardIcon width={size} height={size} className={className} aria-hidden={ariaHidden} />
+    if (name === 'arrow-back') return <ArrowBackIcon width={size} height={size} className={className} aria-hidden={ariaHidden} />
+    if (name === 'verified') return <VerifiedIcon width={size} height={size} className={className} aria-hidden={ariaHidden} />
+    if (name === 'play') return <PlayIcon width={size} height={size} className={className} aria-hidden={ariaHidden} />
+    if (name === 'arrow-long-right') return <ArrowLongRightIcon width={size} height={size} className={className} aria-hidden={ariaHidden} />
+    if (name === 'arrow-circle-left') return <ArrowCircleLeftIcon width={size} height={size} className={className} aria-hidden={ariaHidden} />
+    if (name === 'arrow-circle-right') return <ArrowCircleRightIcon width={size} height={size} className={className} aria-hidden={ariaHidden} />
+    if (name === 'place') return <PlaceIcon width={size} height={size} className={className} aria-hidden={ariaHidden} />
+    if (name === 'star-badge') return <StarBadgeIcon width={size} height={size} className={className} aria-hidden={ariaHidden} />
+    if (name === 'clock4') return <Clock4Icon width={size} height={size} className={className} aria-hidden={ariaHidden} />
 
     return null;
 }
